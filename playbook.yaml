@@ -240,6 +240,7 @@
             config:
               - name_prefix = "agent_"
           - plugin: brsmi
+          - plugin: mthreadsgmi
             config:
               - name_prefix = "agent_"
         # Each optional input is added on its own: configuring an input whose

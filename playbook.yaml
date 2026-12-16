@@ -240,6 +240,8 @@
             config:
               - name_prefix = "agent_"
           - plugin: brsmi
+            config:
+              - name_prefix = "agent_"
           - plugin: mthreadsgmi
             config:
               - name_prefix = "agent_"

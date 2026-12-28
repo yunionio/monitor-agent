@@ -35,12 +35,15 @@
     - lm_sensors_probe.rc | default(1) | int != 0
     - not (online_status | default(true) | bool)
 
-- name: Install lm-sensors
+- name: Install lm-sensors with the system package manager
   tags: [lm_sensors, sensors]
-  package:
-    name: "{{ lm_sensors_package_name }}"
-    state: present
-  register: lm_sensors_install_status
+  include_role:
+    name: package-install
+    apply:
+      tags: [lm_sensors, sensors]
+  vars:
+    package_install_names:
+      - "{{ lm_sensors_package_name }}"
   when:
     - lm_sensors_probe.rc | default(1) | int != 0
     - online_status | default(true) | bool

@@ -31,13 +31,14 @@
     - smartmontools_probe.rc | default(1) | int != 0
     - not (online_status | default(true) | bool)
 
-- name: Install smartmontools and nvme-cli
-  package:
-    name:
+- name: Install smartmontools and nvme-cli with the system package manager
+  include_role:
+    name: package-install
+  vars:
+    package_install_names:
       - sudo
       - smartmontools
       - nvme-cli
-    state: present
   when:
     - smartmontools_probe.rc | default(1) | int != 0
     - online_status | default(true) | bool

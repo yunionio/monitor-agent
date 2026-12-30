@@ -1,0 +1,30 @@
+---
+- name: Check whether DNF5 is available
+  command: dnf5 --version
+  register: package_install_dnf5_probe
+  changed_when: false
+  failed_when: false
+
+- name: Check whether DNF4 is available
+  command: dnf --version
+  register: package_install_dnf4_probe
+  changed_when: false
+  failed_when: false
+
+- name: Install packages with DNF
+  dnf:
+    name: "{{ package_install_names }}"
+    state: present
+    use_backend: "{{ 'dnf5' if package_install_dnf5_probe.rc | int == 0 else 'dnf4' }}"
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  when:
+    - package_install_dnf5_probe.rc | int == 0 or package_install_dnf4_probe.rc | int == 0
+
+- name: Install packages with the system package manager
+  package:
+    name: "{{ package_install_names }}"
+    state: present
+  when:
+    - package_install_dnf5_probe.rc | int != 0
+    - package_install_dnf4_probe.rc | int != 0
